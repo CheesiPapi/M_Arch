@@ -4,6 +4,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from scipy.signal import savgol_filter
+from scipy.optimize import curve_fit
+
 
 # gathering the file name and the sheet name from the excel file ---------------
 excelFileData = "error_function_data&graph/nearLaserCutData.xlsx"
@@ -53,25 +55,17 @@ SHOW_GRID = True
 GRID_ALPHA = 0.35
 STYLE = "seaborn-v0_8-whitegrid"       # any matplotlib style, or None
 
-# Output -----------------------------------------------------------------------
+# Output ------------------------------------------------------------------------------------
 SAVE_FIGURE = True
 OUTPUT_FILE = "intensity_and_derivative.png"
 DPI = 300
 SHOW_PLOT = True
 
-# These are the lists that will be filled with our data points for our gaussian distribution plot
-x_gauss = []
-y_gauss = []
+# Start to defining the gaussian and setting it to the derivative of the error function
+def gaussian(x, A, mu, sigma, offset):
+    return A * np.exp(-0.5 * ((x - mu)/sigma)**2) + offset
 
-# To get a proper gaussian distribution the formula below in the for loop was used 
-sigma = 25
-mu = 56
 
-# The for loop that generates the points of the gaussian distribution curve
-for i in range(0, 151, 3):
-    x_gauss.append(i)
-    yFormula = (6275/((sigma)*np.sqrt(2*np.pi))) * np.exp((-0.5)*((i-mu)/(sigma))**2)
-    y_gauss.append(yFormula)
 
 # Loading the excel data -----------------------------------------------------------------------
 dataDir = Path(__file__).resolve().parent
@@ -108,6 +102,21 @@ else:
 
 derivative = np.gradient(y_plot, xData) * -1
 
+peak_index = np.argmax(derivative)
+A0 = derivative[peak_index]          # the peak height of the derivative
+mu0 = xData[peak_index]         # the x value where the derivative is largest ( hint: np.argmax)
+sigma0 = 19.22     # rough eyeball from your plot
+offset0 = 50
+
+popt, pcov = curve_fit(gaussian, xData, derivative, p0=[A0, mu0, sigma0, offset0])
+A, mu, sigma, offset = popt
+perr = np.sqrt(np.diag(pcov))       #uncertainty (1 standard error) on each parameter
+print(f"mu = {mu:.2f} ± {perr[1]:.2f}, sigma = {sigma:.2f} ± {perr[2]:.2f}\nmu0 = {mu0:.2f}, A0 = {A0:.2f}")
+
+x_fit = np.linspace(xData.min(), xData.max(), 300)          # replaces x_gauss
+y_fit = gaussian(x_fit, *popt)                              # replaces y_gauss
+
+
 # plotting -----------------------------------------------------------------------------------
 
 if STYLE:
@@ -130,10 +139,6 @@ if SHOW_RAW_POINTS:
 
 handles += ax1.plot(xData, y_plot, color=INTENSITY_COLOR, linewidth=INTENSITY_LINEWIDTH,
                     label=Y_LABEL + (" (smoothed)" if SMOOTH else ""), zorder=3)
-handles += ax1.plot(x_gauss, y_gauss, color=GAUSS_COLOR, linewidth=GAUSS_LINEWIDTH,
-                    linestyle=GAUSS_LINESTYLE, label=GAUSS_LABEL, zorder=3)
-ax1.tick_params(axis="y", labelcolor=INTENSITY_COLOR, labelsize=TICK_SIZE)
-ax1.tick_params(axis="x", labelsize=TICK_SIZE)
 
 # Right axis: derivative
 ax2 = ax1.twinx()
@@ -142,6 +147,11 @@ handles += ax2.plot(xData, derivative, color=DERIV_COLOR, linewidth=DERIV_LINEWI
                     linestyle=DERIV_LINESTYLE, label=DERIV_LABEL, zorder=3)
 ax2.tick_params(axis="y", labelcolor=DERIV_COLOR, labelsize=TICK_SIZE)
 ax2.grid(False)  # avoid a second, misaligned grid
+# gauss plot on axis two with the derivative
+x_fit = np.linspace(xData.min(), xData.max(), 300)
+handles += ax2.plot(x_fit, gaussian(x_fit, *popt), color=GAUSS_COLOR, linewidth=GAUSS_LINEWIDTH,
+                                    linestyle=GAUSS_LINESTYLE, label=GAUSS_LABEL)
+
 
 # One legend covering all curves (both axes)
 ax1.legend(handles=handles, loc="upper right")
@@ -149,10 +159,8 @@ ax1.legend(handles=handles, loc="upper right")
 if SHOW_PLOT:
     plt.show()
 
-print(x_gauss, y_gauss) # gauss
-print()
-print(derivative) # derivative
-print()
-print(xData, yData) # raw
-print()
-print(xData, y_plot) # smoothed
+#print(derivative) # derivative
+#print()
+#print(xData, yData) # raw
+#print()
+#print(xData, y_plot) # smoothed

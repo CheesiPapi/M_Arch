@@ -28,10 +28,12 @@ $M = \frac{f_2}{f_1} = \frac{w_2}{w_1}$\
 M is the Magnification factor of the two different lenses, or the beam waist sizes.
 
 
-## Graph
+## Filtered and Unfiltered Photos
 
-![Intensity of HeNe Laser beam and the Derivative of the beam over distance](IntensityVsDistance_DerivativeVsDistance.png)
-
-![Filtered Expanded Beam](spacial_filter_photos/filtered1.jpg)
+![Filtered Expanded Beam](spatial_filter_photos/filtered1.jpg)
 
 ![Unfiltered Expanded Beam](spacial_filter_photos/unfiltered3.jpg)
+
+## Graph
+
+![Intensity of HeNe Laser beam and the Derivative of the beam over distanc](FinalDataFitAndDerivativeFitWithGaussian.png)
