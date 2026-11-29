@@ -26,7 +26,11 @@
     "%SystemRoot%\System32\chcp.com" 65001 > nul
 )
 
+<<<<<<< HEAD
 @for %%i in ("C:\Users\esmos\local_Documents\M_Arch\.venv") do @set "VIRTUAL_ENV=%%~fi"
+=======
+@for %%i in ("D:\Coding\M_Arch\.venv") do @set "VIRTUAL_ENV=%%~fi"
+>>>>>>> 0eb2f46742241ca5e5fb1b7a0293ecbd0842aef4
 
 @set "VIRTUAL_ENV_PROMPT=M_Arch"
 @if NOT DEFINED VIRTUAL_ENV_PROMPT (

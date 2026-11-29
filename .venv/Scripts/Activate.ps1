@@ -20,7 +20,11 @@
 # WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 $script:THIS_PATH = $myinvocation.mycommand.path
+<<<<<<< HEAD
 $script:BASE_DIR = Split-Path -Parent (Split-Path -Parent $THIS_PATH)
+=======
+$script:BASE_DIR = Split-Path (Resolve-Path "$THIS_PATH/..") -Parent
+>>>>>>> 0eb2f46742241ca5e5fb1b7a0293ecbd0842aef4
 
 function global:deactivate([switch] $NonDestructive) {
     if (Test-Path variable:_OLD_VIRTUAL_PATH) {
@@ -49,7 +53,11 @@ function global:deactivate([switch] $NonDestructive) {
 }
 
 function global:pydoc {
+<<<<<<< HEAD
     & python -m pydoc $args
+=======
+    python -m pydoc $args
+>>>>>>> 0eb2f46742241ca5e5fb1b7a0293ecbd0842aef4
 }
 
 # unset irrelevant variables
