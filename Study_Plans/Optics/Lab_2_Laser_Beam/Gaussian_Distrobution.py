@@ -16,7 +16,7 @@ xColumn = "Distance"
 yColumn = "Light Intensity"
 
 # we are gunna smooth those data points to get a better curve -----------------
-SMOOTH = True
+SMOOTH = False
 SMOOTH_WINDOW = 51                     # must be odd; bigger = smoother
 SMOOTH_POLYORDER = 3
 

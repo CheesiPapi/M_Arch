@@ -17,14 +17,14 @@ At each increment, a downstream photodetector measures the total integrated opti
 Mathematically, this measured power corresponds to the 2D surface integral of the Gaussian profile from the blade's position to infinity, resulting in an S-shaped response curve described by the complementary error function. 
 The original 1-dimensional Gaussian intensity profile is subsequently recovered by taking the numerical derivative of this experimental power data with respect to the blade position. 
 By fitting the resulting bell curve to a standard Gaussian function, the expanded beam radius can be precisely extracted. 
-The radius of the original, unexpanded laser beam can then be calculated by dividing the experimental result by the square of the beam expander's magnification factor.
+The radius of the original, unexpanded laser beam can then be calculated by dividing the experimental result by the square of the beam expander's magnification factor. $I(r) = I_0 exp\frac{-2r^2}{w^2}$, the intensity at the radial distance *r* from the center.
+<br><br><br><br><br><br><br><br><br><br><br><br>
 
-$I(r) = I_0 exp\frac{-2r^2}{w^2}$\
-The intensity at the radial distance *r* from the center.
 
-$M = \frac{f_2}{f_1} = \frac{w_2}{w_1}$\
-M is the Magnification factor of the two different lenses, or the beam waist sizes.
+<div align="center">
+    <img src="HeNeLaserWithRazorDrawio.png" alt="Centered image" width="600">
+</div>
 
-![alt text](HeNeLaserWithRazorDrawio.png)
-
-![Intensity of HeNe Laser beam and the Derivative of the beam over distanc](FinalDataFitAndDerivativeFitWithGaussian.png)
+<div align="center">
+    <img src="C:\Users\esmos\local_Documents\M_Arch\Study_Plans\Optics\Lab_2_Laser_Beam\FinalDataFitAndDerivativeFitWithGaussian.png" alt="Centered image" width="600">
+</div>
