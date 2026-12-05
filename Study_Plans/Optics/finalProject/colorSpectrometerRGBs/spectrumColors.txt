@@ -1,2 +1,12 @@
+ColorOfInterest_01 |  | device-counts | capture 1b3b8664-4271-462d-8acd-7cd22ee8e1b5: 
+sRGB (152, 255, 233)  Hex #98FFE9  peak 452.0 nm  max counts 34301  dark 1204
+
 ColorOfInterest_02 |  | device-counts | capture ec67d76d-c59f-442c-bc12-1d1e5dc24d4c: 
 sRGB (205, 144, 255)  Hex #CD90FF  peak 449.5 nm  max counts 34301  dark 1195
+
+ColorOfInterest_03 |  | device-counts | capture 06f0aa68-c6ec-4c2b-8982-a59e6f6ca94e: 
+sRGB (255, 230, 38)  Hex #FFE626  peak 575.2 nm  max counts 34301  dark 1190
+
+ColorOfInterest_04 |  | device-counts | capture 9e99d4fc-b229-4642-8ace-599cf8871968: 
+sRGB (255, 223, 209)  Hex #FFDFD1  peak 449.5 nm  max counts 34301  dark 1207
+

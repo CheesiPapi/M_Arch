@@ -4,7 +4,7 @@ from pathlib import Path
 
 import numpy as np
 print("\n")
-path = Path(sys.argv[1] if len(sys.argv) > 1 else r"D:\Coding\M_Arch\Study_Plans\Optics\finalProject\ColorOfInterest_02.csv")
+path = Path(sys.argv[1] if len(sys.argv) > 1 else r"D:\Coding\M_Arch\Study_Plans\Optics\finalProject\ColorOfInterest_0.csv")
 
 # Read the file, whether it is tab- or comma-separated
 with open(path, newline="", encoding="utf-8-sig") as f:
@@ -64,8 +64,6 @@ for (capture, label, kind), data in spectra.items():
             f"\nsRGB ({r}, {g}, {b})  Hex #{r:02X}{g:02X}{b:02X}  peak {peak:.1f} nm  "
             f"max counts {counts.max():.0f}  dark {dark:.0f}\n")
     print(line)
-    with open(output, "a") as f:
-        f.write(line + "\n")
 
 output = Path(__file__).with_name("spectrumColors.txt")
 with open(output, "a") as f:
