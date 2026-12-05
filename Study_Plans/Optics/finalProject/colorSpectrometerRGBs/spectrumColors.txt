@@ -1,0 +1,2 @@
+ColorOfInterest_02 |  | device-counts | capture ec67d76d-c59f-442c-bc12-1d1e5dc24d4c: 
+sRGB (205, 144, 255)  Hex #CD90FF  peak 449.5 nm  max counts 34301  dark 1195
