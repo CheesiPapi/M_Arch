@@ -24,4 +24,4 @@ with open(pathSpecColors, newline="", encoding="utf-8-sig") as f:
 
 outputColors = Path(__file__).with_name("colors.txt")
 outputSpecColors = Path(__file__).with_name("spectrumColors.txt")
-print(outputColors.resolve(), ": Hex {HEX_PATTEREN}") # ['FF8800]
+print(HEX_PATTERN.findall(outputColors.resolve(), f": Hex {}")) # ['FF8800]
