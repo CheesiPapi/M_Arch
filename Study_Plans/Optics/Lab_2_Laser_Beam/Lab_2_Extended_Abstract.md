@@ -18,7 +18,6 @@ Mathematically, this measured power corresponds to the 2D surface integral of th
 The original 1-dimensional Gaussian intensity profile is subsequently recovered by taking the numerical derivative of this experimental power data with respect to the blade position. 
 By fitting the resulting bell curve to a standard Gaussian function, the expanded beam radius can be precisely extracted. 
 The radius of the original, unexpanded laser beam can then be calculated by dividing the experimental result by the square of the beam expander's magnification factor. $I(r) = I_0 exp\frac{-2r^2}{w^2}$, the intensity at the radial distance *r* from the center.
-
 <br><br><br><br><br><br><br><br><br><br><br><br>
 
 
